@@ -52,19 +52,20 @@ jobs:
     name: Checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: davinci-sequencer
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-zkvm
           ref: ${{ env.ZKVM_REF }}
           path: davinci-zkvm
 
-      - uses: dtolnay/rust-toolchain@1.95
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
+          toolchain: "1.95"
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: davinci-sequencer
 
@@ -115,34 +116,36 @@ jobs:
             echo "GOCACHE=/root/.cache/go-build"
           } >> "$GITHUB_ENV"
           git config --system --add safe.directory '*'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: davinci-sequencer
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-zkvm
           ref: ${{ env.ZKVM_REF }}
           path: davinci-zkvm
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-contracts
           ref: ${{ env.CONTRACTS_REF }}
           path: davinci-contracts
           submodules: recursive
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-onchain-census-contract
           ref: ${{ env.CENSUS_CONTRACT_REF }}
           path: davinci-onchain-census-contract
           submodules: recursive
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-circom
           ref: ${{ env.CIRCOM_REF }}
           path: davinci-circom
 
-      - uses: dtolnay/rust-toolchain@1.95
-      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: "1.95"
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
         with:
           version: v1.8.3
 
@@ -207,21 +210,23 @@ jobs:
             echo "GOCACHE=/root/.cache/go-build"
           } >> "$GITHUB_ENV"
           git config --system --add safe.directory '*'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: davinci-sequencer
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-zkvm
           ref: ${{ env.ZKVM_REF }}
           path: davinci-zkvm
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: vocdoni/davinci-circom
           ref: ${{ env.CIRCOM_REF }}
           path: davinci-circom
 
-      - uses: dtolnay/rust-toolchain@1.95
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: "1.95"
       # davinci-zkvm's action: the CPU binaries and the guest toolchain,
       # kept in the runner tool cache on self-hosted boxes.
       - uses: vocdoni/davinci-zkvm/.github/actions/setup-zisk@main
